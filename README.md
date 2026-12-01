@@ -4,7 +4,7 @@
 
 **Live: https://606-c2o.pages.dev**
 
-![606 home](docs/hero-606.png)
+![606 home](https://606-c2o.pages.dev/press/hero-606.png)
 
 ---
 
@@ -14,7 +14,7 @@
 
 It also includes a free **AI website generator**: describe the site you want in plain Arabic ("a website for my café with the menu, prices, phone number and opening hours") and get a complete, shareable website in seconds.
 
-![606 chat](docs/chat-606.png)
+![606 chat](https://606-c2o.pages.dev/press/chat-606.png)
 
 ## Features
 
