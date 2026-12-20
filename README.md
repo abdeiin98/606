@@ -7,8 +7,8 @@
 ## إيه اللي في الريبو
 
 - `index.html` — الواجهة كاملة في ملف واحد (CSS و JS جواها)، وهي نفس الملف اللي شغال على الموقع.
-- `backend/worker.js` — سكربت الـ Cloudflare Worker زي ما هو منشور بالظبط على `606-backend` (نسخة `9ab32822-1231-4a5d-ab16-1e05dcb4605a`، نشر 2026-12-20). **ملاحظة مهمة:** الملف ده هو ناتج الـ bundling بتاع Cloudflare (esbuild)، مش الكود الأصلي اللي بيتكتب بالإيد — الكود المقروء هيتبدّل هنا في كوميت جاي.
-- `backend/wrangler.toml` — إعدادات النشر زي ما هي منشورة.
+- `backend/worker.js` — الكود المصدري المقروء للـ Cloudflare Worker زي ما هو منشور بالظبط على `606-backend` (نسخة `6b522e85-98d7-4ae7-bf7b-bd03f6ef601b`، نشر 2026-12-20، بعد إصلاح ترتيب فك الـ entities في ٣ دوال).
+- `backend/wrangler.toml` — إعدادات النشر زي ما هي منشورة، **بدون** بلوك `[vars]` بشكل متعمد: كل القيم السرية بتتقرا من البيئة (Worker Secrets)، والقيم النصية العادية متسجلة في لوحة Cloudflare.
 
 ## التقنية
 
@@ -27,8 +27,8 @@
 Live site: https://606-c2o.pages.dev
 
 - `index.html` — the single-file front end served in production (CSS and JS inlined).
-- `backend/worker.js` — the Cloudflare Worker script exactly as deployed for `606-backend` (version `9ab32822-1231-4a5d-ab16-1e05dcb4605a`, deployed 2026-12-20). **Note:** this is Cloudflare's esbuild bundle output, not the hand-written source; the readable source will replace it in a follow-up commit.
-- `backend/wrangler.toml` — the deploy configuration as deployed.
+- `backend/worker.js` — the readable source of the Cloudflare Worker, exactly as deployed for `606-backend` (version `6b522e85-98d7-4ae7-bf7b-bd03f6ef601b`, deployed 2026-12-20, including the entity-order fix in three helpers).
+- `backend/wrangler.toml` — the deploy configuration as deployed, deliberately without a `[vars]` block: credentials come from the environment (Worker secrets) and plain-text settings live in the Cloudflare dashboard.
 - Stack: Cloudflare Pages for the static front end, a Cloudflare Worker for the API (D1, Vectorize, Workers AI).
 
 All credentials (model provider keys, email, Turnstile, admin keys) are Worker secrets read from the environment at runtime. None are in this repository.
