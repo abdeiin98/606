@@ -1,0 +1,16 @@
+name = "606-backend"
+main = "worker.js"
+compatibility_date = "2026-11-21"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "606"
+database_name = "606-db"
+database_id = "f8f707e5-d658-425e-9e52-c0f9dd9a5136"
+
+[[vectorize]]
+binding = "KB"
+index_name = "kb-606"
