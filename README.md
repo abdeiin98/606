@@ -2,8 +2,8 @@
 
 مساعد تقني بالعامية المصرية: برمجة، أمن سيبراني (دفاعي)، إلكترونيات — ومولّد مواقع بالذكاء الاصطناعي. مجاني بالكامل، من غير تسجيل ولا حساب.
 
-**الموقع المباشر:** https://606-c2o.pages.dev
-**أسئلة وأجوبة:** https://606-c2o.pages.dev/q/
+**الموقع المباشر:** https://606-c2o-bmt.pages.dev
+**أسئلة وأجوبة:** https://606-c2o-bmt.pages.dev/q/
 
 ## إيه اللي في الريبو
 
@@ -25,8 +25,8 @@
 
 606 is a free Egyptian-Arabic technical assistant: programming, defensive cybersecurity, electronics, plus an AI website generator. No signup.
 
-Live site: https://606-c2o.pages.dev
-Questions and answers: https://606-c2o.pages.dev/q/
+Live site: https://606-c2o-bmt.pages.dev
+Questions and answers: https://606-c2o-bmt.pages.dev/q/
 
 - `index.html` — the single-file front end served in production (CSS and JS inlined).
 - `backend/worker.js` — the readable source of the Cloudflare Worker, exactly as deployed for `606-backend` (version `6b522e85-98d7-4ae7-bf7b-bd03f6ef601b`, deployed 2026-12-20, including the entity-order fix in three helpers).
