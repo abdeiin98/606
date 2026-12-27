@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://606-c2o-bmt.pages.dev/sitemap.xml

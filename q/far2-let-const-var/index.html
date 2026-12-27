@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ايه الفرق بين let و const و var في جافاسكريبت؟ — 606</title>
+<meta name="description" content="الفرق بينهم في حاجتين: النطاق اللي المتغير بيتعرف فيه (Scope)، وهل ينفع تعيد تعريفه أو تغيّر قيمته. 1. var : الطريقة القديمة. نطاقه هو الدالة (Function…">
+<link rel="canonical" href="https://606-c2o-bmt.pages.dev/q/far2-let-const-var/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="606">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="ايه الفرق بين let و const و var في جافاسكريبت؟">
+<meta property="og:description" content="الفرق بينهم في حاجتين: النطاق اللي المتغير بيتعرف فيه (Scope)، وهل ينفع تعيد تعريفه أو تغيّر قيمته. 1. var : الطريقة القديمة. نطاقه هو الدالة (Function…">
+<meta property="og:url" content="https://606-c2o-bmt.pages.dev/q/far2-let-const-var/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0a0a14">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ايه الفرق بين let و const و var في جافاسكريبت؟", "description": "الفرق بينهم في حاجتين: النطاق اللي المتغير بيتعرف فيه (Scope)، وهل ينفع تعيد تعريفه أو تغيّر قيمته. 1. var : الطريقة القديمة. نطاقه هو الدالة (Function…", "inLanguage": "ar", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://606-c2o-bmt.pages.dev/q/far2-let-const-var/"}, "url": "https://606-c2o-bmt.pages.dev/q/far2-let-const-var/", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "606", "url": "https://606-c2o-bmt.pages.dev/"}, "publisher": {"@type": "Organization", "name": "606", "url": "https://606-c2o-bmt.pages.dev/"}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "606", "item": "https://606-c2o-bmt.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "أسئلة وأجوبة", "item": "https://606-c2o-bmt.pages.dev/q/"}, {"@type": "ListItem", "position": 3, "name": "ايه الفرق بين let و const و var في جافاسكريبت؟", "item": "https://606-c2o-bmt.pages.dev/q/far2-let-const-var/"}]}]}</script>
+<style>
+:root{--bg:#0a0a14;--ink:#e9ecff;--mut:#9aa3c7;--acc:#7f8cff;--line:#232a44;--card:#121729}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plex Ar','Segoe UI',system-ui,sans-serif;line-height:1.9}
+@font-face{font-family:'Plex Ar';src:url(/fonts/plex-arabic-400-arabic.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Plex Ar';src:url(/fonts/plex-arabic-600-arabic.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:#0c1020}
+.top-in{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:600;font-size:20px;letter-spacing:-.5px;color:var(--ink)}
+.brand em{font-style:normal;color:var(--acc)}
+.top nav{display:flex;gap:14px;font-size:14px;align-items:center}
+.top nav a{color:var(--mut)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.crumb{font-size:13px;color:var(--mut);padding:18px 0 0}
+.crumb a{color:var(--mut)}
+main{padding:6px 0 40px}
+h1{font-size:clamp(24px,4.4vw,34px);line-height:1.5;margin:10px 0 12px;font-weight:600}
+.meta{font-size:13px;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.meta .tag{background:#18203a;color:#b9c2ea;border-radius:999px;padding:2px 10px}
+article h2{font-size:21px;margin:30px 0 10px;font-weight:600;border-inline-start:3px solid var(--acc);padding-inline-start:10px}
+article h3{font-size:17px;margin:22px 0 8px;color:#cfd6f7}
+article p{margin:12px 0}
+article ul,article ol{margin:12px 0;padding-inline-start:22px}
+article li{margin:6px 0}
+code{background:#1a2138;border-radius:5px;padding:1px 5px;font-family:ui-monospace,monospace;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:#0f1425;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto}
+pre code{background:none;padding:0;display:block}
+blockquote{margin:22px 0;padding:12px 16px;border-inline-start:3px solid var(--acc);background:#101527;border-radius:0 10px 10px 0;color:#d7dcf7}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:#151b30;font-weight:600}
+tr:last-child td{border-bottom:0}
+.rel{margin:38px 0 0;border-top:1px solid var(--line);padding-top:20px}
+.rel h2{font-size:17px;margin:0 0 10px;border:0;padding:0}
+.rel ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rel li a{display:block;background:#121729;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--ink)}
+.rel li a:hover{border-color:var(--acc);text-decoration:none}
+.rel li a.hub{background:#0f1425;border-style:dashed;color:var(--acc)}
+.cta{margin:30px 0 0;background:linear-gradient(180deg,#141a30,#101527);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cta p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.cta a.btn{display:inline-block;background:var(--acc);color:#080b16;font-weight:600;padding:10px 18px;border-radius:10px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:22px 0 40px;background:#0c1020}
+footer a{color:var(--mut)}
+[hidden]{display:none!important}
+.en{direction:ltr;text-align:left}
+.ans{background:linear-gradient(180deg,#141a30,#101527);border:1px solid #2b3358;border-radius:14px;padding:14px 16px;margin:0 0 22px}
+.ans strong{display:block;font-size:13px;color:#9aa3c7;font-weight:600;margin-bottom:6px}
+.ans p{margin:0;font-size:16.5px;line-height:1.85}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/">606 <em>— عابدين</em></a>
+  <nav><a href="/">الرئيسية</a><a href="/q/">كل الأسئلة</a>
+  <button class="lang" id="langBtn" type="button" aria-label="تبديل اللغة">EN</button></nav>
+</div></header>
+<div class="wrap"><div class="crumb"><a href="/">606</a> › <a href="/q/">أسئلة وأجوبة</a> › <span class="ar">برمجة</span><span class="en" hidden>Programming</span></div></div>
+<main class="wrap">
+  <h1>ايه الفرق بين let و const و var في جافاسكريبت؟</h1>
+  <div class="meta"><span class="tag ar">برمجة</span><span class="tag en" hidden>Programming</span><time datetime="2026-12-24">2026-12-24</time><span class="ar">إجابة 606</span><span class="en" hidden>Answer by 606</span></div>
+  
+  <article class="ar"><p>الفرق بينهم في حاجتين: النطاق اللي المتغير بيتعرف فيه (Scope)، وهل ينفع تعيد تعريفه أو تغيّر قيمته.</p>
+<h2>الفرق بالتفصيل</h2>
+<ol><li><strong><code>var</code></strong>: الطريقة القديمة. نطاقه هو الدالة (Function Scope) مش البلوك، يعني لو عرّفته جوه <code>if</code> أو <code>for</code> هيفضل موجود بره البلوك. وينفع تعيد تعريفه بنفس الاسم في نفس النطاق، وده بيفتح باب أخطاء مش واضحة.</li><li><strong><code>let</code></strong>: الطريقة الحديثة. نطاقه البلوك (Block Scope) اللي هو <code>{ }</code>، فمتغير جوه <code>if</code> مش هيبان بره. ينفع تغيّر قيمته، بس مش ينفع تعيد تعريفه بنفس الاسم في نفس البلوك.</li><li><strong><code>const</code></strong>: نطاقه البلوك برضه، ولازم تديله قيمة وقت التعريف، ومش ينفع تعيد إسناد المتغير نفسه. لكن لو قيمته Object أو Array، تقدر تعدّل المحتوى (تضيف عنصر أو تغيّر خاصية)، لأن الثابت هو المرجع مش المحتوى.</li></ol>
+<h2>مقارنة سريعة</h2>
+<div class="tbl"><table><thead><tr><th>وجه المقارنة</th><th><code>var</code></th><th><code>let</code></th><th><code>const</code></th></tr></thead><tbody><tr><td>النطاق</td><td>الدالة</td><td>البلوك</td><td>البلوك</td></tr><tr><td>إعادة التعريف بنفس الاسم</td><td>ينفع</td><td>مش ينفع</td><td>مش ينفع</td></tr><tr><td>تغيير القيمة</td><td>ينفع</td><td>ينفع</td><td>مش ينفع (ما عدا محتوى Object/Array)</td></tr><tr><td>لازم قيمة وقت التعريف</td><td>لأ</td><td>لأ</td><td>أيوه</td></tr></tbody></table></div>
+<h2>مثال يوضح الفرق</h2>
+<pre dir="ltr"><code>if (true) {
+  var a = 1;
+  let b = 2;
+  const c = 3;
+}
+console.log(a); // 1  (var بيفلت من البلوك)
+console.log(b); // ReferenceError
+console.log(c); // ReferenceError</code></pre>
+<h2>أخطاء شائعة</h2>
+<ul><li><strong>استخدام <code>var</code> في كود جديد</strong>: مش هيكسر حاجة، بس بيسهل أخطاء النطاق، خصوصًا جوه الحلقات والدوال.</li><li><strong>الاعتقاد إن <code>const</code> بيمنع تعديل الـ Object</strong>: هو بيمنع إعادة الإسناد بس. لو محتاج تجمّد المحتوى، استخدم <code>Object.freeze</code>.</li><li><strong>إعادة تعريف نفس الاسم في نفس البلوك</strong>: هتاخد خطأ في حالة <code>let</code> و<code>const</code>، وده في الحقيقة حماية ليك.</li></ul>
+<h2>الخلاصة</h2>
+<p>استخدم <code>const</code> كأساس، و<code>let</code> لو المتغير لازم يتغير، وابعد عن <code>var</code> في الكود الجديد.</p>
+<blockquote>القاعدة العملية: <code>const</code> افتراضيًا، و<code>let</code> عند الحاجة، و<code>var</code> في الكود القديم بس.</blockquote></article>
+  <div class="en" hidden><p>The difference between let, const and var in JavaScript: block scope, hoisting, and when to use each one.</p><p><a href="/">606 is a free Egyptian-Arabic technical assistant: programming, defensive cybersecurity and electronics.</a></p></div>
+  <div class="rel">
+    <h2><span class="ar">أسئلة قريبة</span><span class="en" hidden>Related questions</span></h2>
+    <ul><li><a href="/q/it3lm-barmaga-men-elsifr/">ازاي اتعلم برمجة من الصفر؟</a></li><li><a href="/q/it3lm-python-men-elsifr/">ازاي اتعلم بايثون من الصفر؟</a></li><li><a href="/q/eh-el-api/">ايه هو الـ API وازاي بيشتغل؟</a></li><li><a class="hub" href="/q/">كل الأسئلة في برمجة — دليل 606 الكامل</a></li></ul>
+  </div>
+  <div class="cta">
+    <p><span class="ar">عندك سؤال تاني؟ اسأل 606 مباشرة، مجانًا ومن غير تسجيل.</span><span class="en" hidden>Have another question? Ask 606 directly, free and without signup.</span></p>
+    <a class="btn" href="/"><span class="ar">اسأل 606</span><span class="en" hidden>Ask 606</span></a>
+  </div>
+</main>
+<footer><div class="wrap">
+  <a href="/">606</a> · <a href="/q/">كل الأسئلة</a> · <a href="https://606-backend.bebobobo286.workers.dev/privacy">الخصوصية</a>
+  <div style="margin-top:6px">© 606 — مساعد تقني بالمصري</div>
+</div></footer>
+<script>(function(){var K='606lang';var b=document.getElementById('langBtn');
+function set(l){document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+var ar=document.querySelectorAll('.ar'),en=document.querySelectorAll('.en');
+for(var i=0;i<ar.length;i++)ar[i].hidden=(l!=='ar');
+for(var j=0;j<en.length;j++)en[j].hidden=(l!=='en');
+if(b)b.textContent=(l==='ar'?'EN':'عربي');try{localStorage.setItem(K,l)}catch(e){}}
+var s='ar';try{s=localStorage.getItem(K)||'ar'}catch(e){}
+b&&b.addEventListener('click',function(){set(document.documentElement.lang==='ar'?'en':'ar')});
+set(s);})();</script>
+</body></html>
