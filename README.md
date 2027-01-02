@@ -17,14 +17,16 @@
 - `q/index.html` — صفحة الأسئلة والأجوبة (`/q/`).
 - `q/<اسم-السؤال>/index.html` — 31 صفحة سؤال وجواب، كل واحدة بتتقدّم على `/q/<اسم-السؤال>/`، وكلها متسجلة في `sitemap.xml`.
 - `sitemap.xml` و `robots.txt` — زي ما هما على الموقع.
-- `backend/worker.js` — **مش النسخة المنشورة**. دي لقطة من 26 ديسمبر 2026 (نسخة `303f7b70`). الـ Worker اللي شغّال على `606-backend` أحدث منها: آخر نشر 30 ديسمبر 2026 الساعة 16:00 UTC (نسخة `da74c440`)، والنسخة دي فيها `/api/agent` اللي مش موجودة في الملف اللي هنا.
+- `backend/worker.js` — **النسخة المنشورة** على `606-backend` بالظبط: نسخة `da74c440`، اتنشرت 30 ديسمبر 2026 الساعة 16:00 UTC باسم `round32.mjs`، ومنزّلة من Cloudflare API زي ما هي. ده build مجمّع، مش كود مقروء. الكود المقروء القديم (لقطة 26 ديسمبر 2026، نسخة `303f7b70`) محفوظ في `backend/worker-2026-12-26-readable.js`.
 - `backend/wrangler.toml` — إعدادات النشر زي ما هي منشورة، **بدون** بلوك `[vars]` بشكل متعمد: كل القيم السرية بتتقرا من البيئة (Worker Secrets)، والقيم النصية العادية متسجلة في لوحة Cloudflare.
 
 ### حاجة مهمة عن `backend/worker.js`
 
-الملف ده **متأخر عن المنشور**. الـ Worker اللي شغّال دلوقتي اتنشر بـ `wrangler` من نسخة محلية عند المالك، مش من الريبو ده، وآخر نشر كان 30 ديسمبر 2026 الساعة 16:00 UTC (نسخة `da74c440`). الملف اللي هنا لقطة من 26 ديسمبر، وما فيهوش `/api/agent` اللي شغّال في النسخة الحالية.
+الملف ده هو **النسخة المنشورة نفسها**، منزّلة من Cloudflare API (Workers ← `606-backend` ← النسخة `da74c440`). ده اللي بيشغّل الشات ومولّد المواقع والـ feedback، وفيه `/api/agent`.
 
-يعني: متعملش deploy للملف ده على إنه النسخة الحالية، ومتقارنش بيه سلوك الموقع. لو محتاج الكود المنشور بالظبط، خده من Cloudflare (Workers & Pages ← `606-backend` ← Deployments ← النسخة `da74c440`).
+الملف build مجمّع، فمش هتقراه زي الكود العادي. الكود المقروء القديم — لقطة 26 ديسمبر 2026 (نسخة `303f7b70`) اللي كانت هنا قبل كده — محفوظ في `backend/worker-2026-12-26-readable.js`. النسخة دي **مش المنشورة** وما فيهاش `/api/agent`، فمتستخدمهاش كمرجع لسلوك الموقع.
+
+الـ Worker بيتنشر بـ `wrangler` من نسخة محلية عند المالك، مش من الريبو ده، ومفيش Git integration مربوط بيه.
 
 ## التقنية
 
@@ -52,10 +54,10 @@ Questions and answers: https://606-c2o-bmt.pages.dev/q/
 - `privacy/index.html` — the privacy page (`/privacy`).
 - `q/index.html` — the questions hub (`/q/`), plus `q/<slug>/index.html` for each of the 31 question pages listed in `sitemap.xml`.
 - `sitemap.xml`, `robots.txt` — as served.
-- `backend/worker.js` — **not the deployed version**. This is a 26 December 2026 snapshot (version `303f7b70`). The worker running on `606-backend` is ahead of it: last deployed 30 December 2026 at 16:00 UTC (version `da74c440`), and that version serves `/api/agent`, which this file does not contain.
+- `backend/worker.js` — **the deployed build**, exactly: version `da74c440`, deployed 2026-12-30 16:00 UTC as `round32.mjs`, downloaded from the Cloudflare API as-is. It is a bundled artifact, not readable source. The previous readable source (26 December 2026 snapshot, version `303f7b70`) is kept at `backend/worker-2026-12-26-readable.js`.
 - `backend/wrangler.toml` — the deploy configuration as deployed, deliberately without a `[vars]` block: credentials come from the environment (Worker secrets) and plain-text settings live in the Cloudflare dashboard.
 
-**How the worker is deployed:** by hand, with `wrangler`, from the owner's local copy, not from this repository and not through a Git integration. The file here is a snapshot that is now behind production; do not deploy it as the current version, and do not read the live behaviour off it. To get the deployed code, take it from Cloudflare (Workers & Pages, `606-backend`, Deployments, version `da74c440`).
+**How the worker is deployed:** by hand, with `wrangler`, from the owner's local copy, not from this repository and not through a Git integration. The artifact that is actually running is committed here as `backend/worker.js`, so this repository is a backup of production even though it is not the deployment path. `backend/worker-2026-12-26-readable.js` is the older readable source; it is not what runs and it does not contain `/api/agent`.
 
 All credentials (model provider keys, email, Turnstile, admin keys) are Worker secrets read from the environment at runtime. None are in this repository.
 
